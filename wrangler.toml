@@ -1,0 +1,14 @@
+name = "pr-service-gold"
+main = "src/worker.js"
+compatibility_date = "2026-11-27"
+
+[vars]
+# не храните секреты здесь
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pr-service-db"
+database_id = "ваш-id-из-d1"
+
+[ai]
+binding = "AI"
