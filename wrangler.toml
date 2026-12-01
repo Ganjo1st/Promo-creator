@@ -1,0 +1,18 @@
+name = "pr-service-gold-automation"
+main = "src/index.ts"
+compatibility_date = "2026-11-27"
+
+# Привязка Workers AI для генерации картинок и текста
+[ai]
+binding = "AI"
+
+# Настройка Cron (например, каждые 6 часов генерировать новое промо)
+# Формат: минута час день месяц день_недели
+[triggers]
+crons = ["0 */6 * * *"]
+
+# Секреты (добавляются через npx wrangler secret put <NAME>)
+# BOT_TOKEN (токен @Promo_creator_Prodvizhenie_bot)
+# TARGET_CHANNEL_ID (-1005930265629)
+# LOGO_URL (прямая ссылка на логотип из вложения)
+# PARTNER_BOT_LINK (ссылка на @PR_SERVICE_GOLD_bot)
