@@ -1,0 +1,37 @@
+name: Deploy Bot
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Run bot (SSH deploy)
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            cd /opt/promo-creator
+            git pull
+            echo "BOT_TOKEN=${{ secrets.BOT_TOKEN }}" > .env
+            echo "CHANNEL_ID=${{ secrets.CHANNEL_ID }}" >> .env
+            echo "PROMO_BOT_USERNAME=${{ secrets.PROMO_BOT_USERNAME }}" >> .env
+            echo "PROMO_IMAGE_PATH=logo.jpg" >> .env
+            pkill -f bot.py || true
+            nohup python3 bot.py > bot.log 2>&1 &
